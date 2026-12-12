@@ -1,0 +1,68 @@
+export const EDGE_TYPES = [
+  {
+    type: 'ethernet',
+    labelKey: 'edges.types.ethernet',
+    defaultColor: '#64748b',
+    strokeWidth: 2.5,
+    lineStyle: 'solid',
+    dashArray: undefined,
+  },
+  {
+    type: 'fiber',
+    labelKey: 'edges.types.fiber',
+    defaultColor: '#f97316',
+    strokeWidth: 4,
+    lineStyle: 'solid',
+    dashArray: undefined,
+  },
+  {
+    type: 'wireless',
+    labelKey: 'edges.types.wireless',
+    defaultColor: '#22c55e',
+    strokeWidth: 2.5,
+    lineStyle: 'dashed',
+    dashArray: '8 5',
+  },
+  {
+    type: 'vpn-tunnel',
+    labelKey: 'edges.types.vpnTunnel',
+    defaultColor: '#a855f7',
+    strokeWidth: 2.5,
+    lineStyle: 'dotted',
+    dashArray: '2 5',
+  },
+  {
+    type: 'serial-wan',
+    labelKey: 'edges.types.serialWan',
+    defaultColor: '#ef4444',
+    strokeWidth: 2.5,
+    lineStyle: 'dashDot',
+    dashArray: '10 4 2 4',
+  },
+  {
+    type: 'trunk',
+    labelKey: 'edges.types.trunk',
+    defaultColor: '#06b6d4',
+    strokeWidth: 4,
+    lineStyle: 'solid',
+    dashArray: undefined,
+  },
+  {
+    type: 'port-channel',
+    labelKey: 'edges.types.portChannel',
+    defaultColor: '#eab308',
+    strokeWidth: 2.5,
+    lineStyle: 'double',
+    dashArray: undefined,
+  },
+  {
+    type: 'console-management',
+    labelKey: 'edges.types.consoleManagement',
+    defaultColor: '#cbd5e1',
+    strokeWidth: 1.5,
+    lineStyle: 'fineDashed',
+    dashArray: '3 4',
+  },
+]
+
+export const EDGE_TYPE_MAP = Object.fromEntries(EDGE_TYPES.map(edge => [edge.type, edge]))

@@ -1,0 +1,25 @@
+{
+  "nodes": [
+    { "id": "office-gateway", "type": "networkNode", "position": { "x": 0, "y": 200 }, "data": { "type": "internet-gateway", "label": "Office-Gateway", "ipAddress": "203.0.113.1", "description": "ISP uplink feeding the office edge firewall", "status": "Up" } },
+    { "id": "office-fw1", "type": "networkNode", "position": { "x": 240, "y": 200 }, "data": { "type": "firewall", "label": "Office-FW1", "ipAddress": "192.168.10.1", "description": "Edge firewall enforcing office access policy", "status": "Up" } },
+    { "id": "office-sw1", "type": "networkNode", "position": { "x": 480, "y": 200 }, "data": { "type": "switch-l2", "label": "Office-SW1", "ipAddress": "192.168.10.2", "description": "Core access switch for office endpoints", "status": "Up" } },
+    { "id": "office-ap1", "type": "networkNode", "position": { "x": 720, "y": 0 }, "data": { "type": "access-point", "label": "Office-AP1", "ipAddress": "192.168.10.3", "description": "Wi-Fi access for office staff", "status": "Up" } },
+    { "id": "office-server1", "type": "networkNode", "position": { "x": 720, "y": 160 }, "data": { "type": "server", "label": "Office-SRV1", "ipAddress": "192.168.10.10", "description": "Internal file and application server", "status": "Up" } },
+    { "id": "office-nas1", "type": "networkNode", "position": { "x": 720, "y": 320 }, "data": { "type": "nas-storage", "label": "Office-NAS1", "ipAddress": "192.168.10.11", "description": "Shared storage for office backups and files", "status": "Degraded" } },
+    { "id": "office-pc1", "type": "networkNode", "position": { "x": 960, "y": 40 }, "data": { "type": "pc", "label": "Office-PC1", "ipAddress": "192.168.10.101", "description": "Workstation for the first office team", "status": "Up" } },
+    { "id": "office-pc2", "type": "networkNode", "position": { "x": 960, "y": 160 }, "data": { "type": "pc", "label": "Office-PC2", "ipAddress": "192.168.10.102", "description": "Workstation for the second office team", "status": "Unknown" } },
+    { "id": "office-printer1", "type": "networkNode", "position": { "x": 960, "y": 280 }, "data": { "type": "printer", "label": "Office-PRN1", "ipAddress": "192.168.10.30", "description": "Shared network printer for staff", "status": "Up" } },
+    { "id": "office-phone1", "type": "networkNode", "position": { "x": 480, "y": 400 }, "data": { "type": "ip-phone", "label": "Office-PHONE1", "ipAddress": "192.168.10.50", "description": "Primary IP desk phone", "status": "Up" } }
+  ],
+  "edges": [
+    { "id": "office-edge-1", "source": "office-gateway", "target": "office-fw1", "type": "networkEdge", "data": { "edgeType": "ethernet", "bandwidthLabel": "1Gbps", "animation": false } },
+    { "id": "office-edge-2", "source": "office-fw1", "target": "office-sw1", "type": "networkEdge", "data": { "edgeType": "trunk", "bandwidthLabel": "1Gbps", "animation": false } },
+    { "id": "office-edge-3", "source": "office-sw1", "target": "office-ap1", "type": "networkEdge", "data": { "edgeType": "ethernet", "bandwidthLabel": "1Gbps", "animation": false } },
+    { "id": "office-edge-4", "source": "office-sw1", "target": "office-server1", "type": "networkEdge", "data": { "edgeType": "ethernet", "bandwidthLabel": "1Gbps", "animation": false } },
+    { "id": "office-edge-5", "source": "office-server1", "target": "office-nas1", "type": "networkEdge", "data": { "edgeType": "ethernet", "bandwidthLabel": "2.5Gbps", "animation": false } },
+    { "id": "office-edge-6", "source": "office-sw1", "target": "office-pc1", "type": "networkEdge", "data": { "edgeType": "ethernet", "bandwidthLabel": "1Gbps", "animation": false } },
+    { "id": "office-edge-7", "source": "office-sw1", "target": "office-pc2", "type": "networkEdge", "data": { "edgeType": "ethernet", "bandwidthLabel": "1Gbps", "animation": false } },
+    { "id": "office-edge-8", "source": "office-sw1", "target": "office-printer1", "type": "networkEdge", "data": { "edgeType": "ethernet", "bandwidthLabel": "1Gbps", "animation": false } },
+    { "id": "office-edge-9", "source": "office-sw1", "target": "office-phone1", "type": "networkEdge", "data": { "edgeType": "ethernet", "bandwidthLabel": "1Gbps", "animation": false } }
+  ]
+}

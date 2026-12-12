@@ -1,0 +1,30 @@
+{
+  "nodes": [
+    { "id": "campus-core1", "type": "networkNode", "position": { "x": 320, "y": 0 }, "data": { "type": "switch-l3", "label": "Core-SW1", "ipAddress": "10.0.0.1", "description": "Primary Layer 3 core routing campus VLANs", "status": "Up" } },
+    { "id": "campus-core2", "type": "networkNode", "position": { "x": 800, "y": 0 }, "data": { "type": "switch-l3", "label": "Core-SW2", "ipAddress": "10.0.0.2", "description": "Redundant Layer 3 core for campus resilience", "status": "Up" } },
+    { "id": "campus-dist1", "type": "networkNode", "position": { "x": 320, "y": 240 }, "data": { "type": "switch-l3", "label": "Dist-SW1", "ipAddress": "10.0.1.1", "description": "West distribution switch for building A", "status": "Up" } },
+    { "id": "campus-dist2", "type": "networkNode", "position": { "x": 800, "y": 240 }, "data": { "type": "switch-l3", "label": "Dist-SW2", "ipAddress": "10.0.1.2", "description": "East distribution switch for building B", "status": "Degraded" } },
+    { "id": "campus-access1", "type": "networkNode", "position": { "x": 80, "y": 500 }, "data": { "type": "switch-l2", "label": "Access-SW1", "ipAddress": "10.0.2.1", "description": "Access switch for the west A floor", "status": "Up" } },
+    { "id": "campus-access2", "type": "networkNode", "position": { "x": 400, "y": 500 }, "data": { "type": "switch-l2", "label": "Access-SW2", "ipAddress": "10.0.2.2", "description": "Access switch for the east A floor", "status": "Up" } },
+    { "id": "campus-access3", "type": "networkNode", "position": { "x": 720, "y": 500 }, "data": { "type": "switch-l2", "label": "Access-SW3", "ipAddress": "10.0.2.3", "description": "Access switch for the west B floor", "status": "Up" } },
+    { "id": "campus-access4", "type": "networkNode", "position": { "x": 1040, "y": 500 }, "data": { "type": "switch-l2", "label": "Access-SW4", "ipAddress": "10.0.2.4", "description": "Access switch for the east B floor", "status": "Unknown" } },
+    { "id": "campus-pc1", "type": "networkNode", "position": { "x": 80, "y": 720 }, "data": { "type": "pc", "label": "Campus-PC1", "ipAddress": "10.0.10.11", "description": "Student lab workstation in building A", "status": "Up" } },
+    { "id": "campus-pc2", "type": "networkNode", "position": { "x": 400, "y": 720 }, "data": { "type": "pc", "label": "Campus-PC2", "ipAddress": "10.0.10.12", "description": "Faculty workstation in building A", "status": "Up" } },
+    { "id": "campus-pc3", "type": "networkNode", "position": { "x": 720, "y": 720 }, "data": { "type": "pc", "label": "Campus-PC3", "ipAddress": "10.0.20.11", "description": "Student lab workstation in building B", "status": "Up" } },
+    { "id": "campus-pc4", "type": "networkNode", "position": { "x": 1040, "y": 720 }, "data": { "type": "pc", "label": "Campus-PC4", "ipAddress": "10.0.20.12", "description": "Faculty workstation in building B", "status": "Down" } }
+  ],
+  "edges": [
+    { "id": "campus-edge-1", "source": "campus-core1", "target": "campus-dist1", "type": "networkEdge", "data": { "edgeType": "port-channel", "bandwidthLabel": "2x10Gbps", "animation": false } },
+    { "id": "campus-edge-2", "source": "campus-core2", "target": "campus-dist1", "type": "networkEdge", "data": { "edgeType": "port-channel", "bandwidthLabel": "2x10Gbps", "animation": false } },
+    { "id": "campus-edge-3", "source": "campus-core1", "target": "campus-dist2", "type": "networkEdge", "data": { "edgeType": "port-channel", "bandwidthLabel": "2x10Gbps", "animation": false } },
+    { "id": "campus-edge-4", "source": "campus-core2", "target": "campus-dist2", "type": "networkEdge", "data": { "edgeType": "port-channel", "bandwidthLabel": "2x10Gbps", "animation": false } },
+    { "id": "campus-edge-5", "source": "campus-dist1", "target": "campus-access1", "type": "networkEdge", "data": { "edgeType": "trunk", "bandwidthLabel": "10Gbps", "animation": false } },
+    { "id": "campus-edge-6", "source": "campus-dist1", "target": "campus-access2", "type": "networkEdge", "data": { "edgeType": "trunk", "bandwidthLabel": "10Gbps", "animation": false } },
+    { "id": "campus-edge-7", "source": "campus-dist2", "target": "campus-access3", "type": "networkEdge", "data": { "edgeType": "trunk", "bandwidthLabel": "10Gbps", "animation": false } },
+    { "id": "campus-edge-8", "source": "campus-dist2", "target": "campus-access4", "type": "networkEdge", "data": { "edgeType": "trunk", "bandwidthLabel": "10Gbps", "animation": false } },
+    { "id": "campus-edge-9", "source": "campus-access1", "target": "campus-pc1", "type": "networkEdge", "data": { "edgeType": "ethernet", "bandwidthLabel": "1Gbps", "animation": false } },
+    { "id": "campus-edge-10", "source": "campus-access2", "target": "campus-pc2", "type": "networkEdge", "data": { "edgeType": "ethernet", "bandwidthLabel": "1Gbps", "animation": false } },
+    { "id": "campus-edge-11", "source": "campus-access3", "target": "campus-pc3", "type": "networkEdge", "data": { "edgeType": "ethernet", "bandwidthLabel": "1Gbps", "animation": false } },
+    { "id": "campus-edge-12", "source": "campus-access4", "target": "campus-pc4", "type": "networkEdge", "data": { "edgeType": "ethernet", "bandwidthLabel": "1Gbps", "animation": false } }
+  ]
+}

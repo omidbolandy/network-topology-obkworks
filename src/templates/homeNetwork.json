@@ -1,0 +1,23 @@
+{
+  "nodes": [
+    { "id": "home-gateway", "type": "networkNode", "position": { "x": 0, "y": 160 }, "data": { "type": "internet-gateway", "label": "Home-Gateway", "ipAddress": "203.0.113.1", "description": "ISP handoff feeding the home modem", "status": "Up" } },
+    { "id": "home-modem", "type": "networkNode", "position": { "x": 220, "y": 160 }, "data": { "type": "modem", "label": "ISP-Modem", "description": "ISP modem providing the home WAN link", "status": "Up" } },
+    { "id": "home-router", "type": "networkNode", "position": { "x": 440, "y": 160 }, "data": { "type": "router", "label": "Home-Router", "ipAddress": "192.168.1.1", "description": "Main DHCP and routing gateway for the LAN", "status": "Up" } },
+    { "id": "home-ap1", "type": "networkNode", "position": { "x": 660, "y": 160 }, "data": { "type": "access-point", "label": "Home-AP1", "ipAddress": "192.168.1.2", "description": "Wireless access point serving home devices", "status": "Up" } },
+    { "id": "home-pc1", "type": "networkNode", "position": { "x": 900, "y": 0 }, "data": { "type": "pc", "label": "PC-Home1", "ipAddress": "192.168.1.20", "description": "Primary desktop PC in the home office", "status": "Up" } },
+    { "id": "home-laptop1", "type": "networkNode", "position": { "x": 900, "y": 120 }, "data": { "type": "laptop", "label": "Laptop-Home1", "ipAddress": "192.168.1.21", "description": "Portable laptop used for daily work", "status": "Up" } },
+    { "id": "home-mobile1", "type": "networkNode", "position": { "x": 900, "y": 240 }, "data": { "type": "mobile", "label": "Mobile-Home1", "ipAddress": "192.168.1.22", "description": "Personal phone connected by Wi-Fi", "status": "Up" } },
+    { "id": "home-printer1", "type": "networkNode", "position": { "x": 900, "y": 360 }, "data": { "type": "printer", "label": "Printer-Home1", "ipAddress": "192.168.1.30", "description": "Shared wireless home printer", "status": "Degraded" } },
+    { "id": "home-iot1", "type": "networkNode", "position": { "x": 660, "y": 400 }, "data": { "type": "iot-device", "label": "IoT-Sensor1", "ipAddress": "192.168.1.40", "description": "Wireless environmental sensor", "status": "Unknown" } }
+  ],
+  "edges": [
+    { "id": "home-edge-1", "source": "home-gateway", "target": "home-modem", "type": "networkEdge", "data": { "edgeType": "ethernet", "bandwidthLabel": "1Gbps", "animation": false } },
+    { "id": "home-edge-2", "source": "home-modem", "target": "home-router", "type": "networkEdge", "data": { "edgeType": "ethernet", "bandwidthLabel": "1Gbps", "animation": false } },
+    { "id": "home-edge-3", "source": "home-router", "target": "home-ap1", "type": "networkEdge", "data": { "edgeType": "ethernet", "bandwidthLabel": "1Gbps", "animation": false } },
+    { "id": "home-edge-4", "source": "home-ap1", "target": "home-pc1", "type": "networkEdge", "data": { "edgeType": "wireless", "bandwidthLabel": "1Gbps", "animation": false } },
+    { "id": "home-edge-5", "source": "home-ap1", "target": "home-laptop1", "type": "networkEdge", "data": { "edgeType": "wireless", "bandwidthLabel": "1Gbps", "animation": false } },
+    { "id": "home-edge-6", "source": "home-ap1", "target": "home-mobile1", "type": "networkEdge", "data": { "edgeType": "wireless", "bandwidthLabel": "866Mbps", "animation": false } },
+    { "id": "home-edge-7", "source": "home-ap1", "target": "home-printer1", "type": "networkEdge", "data": { "edgeType": "wireless", "bandwidthLabel": "300Mbps", "animation": false } },
+    { "id": "home-edge-8", "source": "home-ap1", "target": "home-iot1", "type": "networkEdge", "data": { "edgeType": "wireless", "bandwidthLabel": "150Mbps", "animation": false } }
+  ]
+}

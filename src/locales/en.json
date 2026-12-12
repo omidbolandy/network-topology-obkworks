@@ -1,0 +1,371 @@
+{
+  "app": {
+    "name": "obk Topology"
+  },
+  "theme": {
+    "dark": "Dark theme",
+    "light": "Light theme",
+    "switchTo": "Switch to {theme}"
+  },
+  "language": {
+    "en": "English",
+    "fa": "Persian",
+    "switchTo": "Switch language to {language}"
+  },
+  "navigation": {
+    "home": "Home",
+    "editor": "Editor",
+    "privacy": "Privacy",
+    "contact": "Contact",
+    "main": "Main navigation",
+    "footer": "Footer navigation"
+  },
+  "footer": {
+    "poweredBy": "Powered by Vue Flow"
+  },
+  "editor": {
+    "title": "Topology editor",
+    "description": "Drag devices from the library onto the canvas, then move them to arrange your topology.",
+    "shortcutsHint": "Delete/Backspace removes the selection · Ctrl/Cmd+C copies · Ctrl/Cmd+V pastes",
+    "canvasHint": "Drag a node from the library and drop it anywhere on the canvas.",
+    "showGrid": "Show grid",
+    "hideGrid": "Hide grid",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "fitView": "Fit diagram to view",
+    "minimap": "Topology minimap"
+  },
+  "responsive": {
+    "openNodes": "Open node palette",
+    "openProperties": "Open properties",
+    "tapToAddHint": "Tap a node to place it in the center of the canvas"
+  },
+  "connections": {
+    "selfLoop": "A device cannot be connected to itself.",
+    "duplicate": "This connection already exists in this direction."
+  },
+  "toolbar": {
+    "title": "Editor actions",
+    "home": "Back to home",
+    "undo": "Undo",
+    "redo": "Redo",
+    "copy": "Copy selection",
+    "paste": "Paste",
+    "delete": "Delete selection",
+    "help": "Keyboard and editor help",
+    "undoHint": "Undo (Ctrl/Cmd+Z)",
+    "redoHint": "Redo (Ctrl/Cmd+Y or Ctrl/Cmd+Shift+Z)",
+    "copyHint": "Copy (Ctrl/Cmd+C)",
+    "pasteHint": "Paste (Ctrl/Cmd+V)",
+    "deleteHint": "Delete (Delete/Backspace)",
+    "helpHint": "Help (?)"
+  },
+  "help": {
+    "title": "Editor help",
+    "close": "Close help",
+    "shortcutsTitle": "Keyboard shortcuts",
+    "shortcuts": {
+      "undo": "Undo",
+      "redo": "Redo",
+      "copy": "Copy selected nodes",
+      "paste": "Paste copied nodes",
+      "delete": "Delete selected nodes or edges",
+      "help": "Open this help"
+    },
+    "keys": {
+      "undo": "Ctrl/Cmd + Z",
+      "redo": "Ctrl/Cmd + Y / Ctrl/Cmd + Shift + Z",
+      "copy": "Ctrl/Cmd + C",
+      "paste": "Ctrl/Cmd + V",
+      "delete": "Delete / Backspace",
+      "help": "?"
+    },
+    "connectionsTitle": "Connecting devices",
+    "connectionsBody": "Drag from a source handle on one node to a target handle on another. A node cannot connect to itself, and only one connection is allowed in the same direction between a pair of nodes.",
+    "statusTitle": "Manual node status",
+    "statusBody": "Status is a visual label you set yourself; it does not ping devices or report live monitoring.",
+    "statuses": {
+      "up": "The device is marked as available.",
+      "down": "The device is marked as unavailable and appears dimmed.",
+      "degraded": "The device is marked as experiencing issues.",
+      "unknown": "No status has been assigned."
+    }
+  },
+  "properties": {
+    "title": "Properties",
+    "nodeSubtitle": "Edit the selected node.",
+    "edgeSubtitle": "Edit the selected connection.",
+    "empty": "Select a node or connection to edit its properties.",
+    "label": "Label / name",
+    "ipAddress": "IP address",
+    "description": "Description",
+    "nodeType": "Node type",
+    "status": "Manual status",
+    "color": "Color",
+    "resetColor": "Reset to default",
+    "edgeType": "Connection type",
+    "bandwidthLabel": "Bandwidth label",
+    "animateFlow": "Animate flow direction",
+    "statuses": {
+      "up": "Up",
+      "down": "Down",
+      "degraded": "Degraded",
+      "unknown": "Unknown"
+    }
+  },
+  "edges": {
+    "types": {
+      "ethernet": "Ethernet",
+      "fiber": "Fiber",
+      "wireless": "Wireless",
+      "vpnTunnel": "VPN Tunnel",
+      "serialWan": "Serial / WAN",
+      "trunk": "Trunk (802.1Q)",
+      "portChannel": "Port-Channel (LACP)",
+      "consoleManagement": "Console / Management"
+    }
+  },
+  "templates": {
+    "startTitle": "Start your diagram",
+    "startDescription": "Continue your saved work, start with a blank canvas, or use a ready-made network layout.",
+    "continue": "Continue previous diagram",
+    "continueDescription": "Restore your saved diagram and undo/redo history.",
+    "blankCanvas": "Blank Canvas",
+    "blankDescription": "Begin with an empty workspace.",
+    "useTemplate": "Template",
+    "templateDescription": "Choose one of six network templates.",
+    "chooseTemplate": "Choose a template",
+    "chooseDescription": "Select a starting layout. You can edit every node and connection afterward.",
+    "confirmTitle": "Replace the current diagram?",
+    "confirmOverwrite": "This will replace the current diagram and its undo/redo history. This action cannot be undone.",
+    "confirmReplace": "Replace diagram",
+    "cancel": "Cancel",
+    "back": "Back",
+    "invalidTemplate": "That template could not be loaded.",
+    "names": {
+      "homeNetwork": "Home Network",
+      "smallOffice": "Small Office",
+      "branchVpn": "Branch Office VPN",
+      "campus3Tier": "Campus 3-Tier",
+      "dmzNetwork": "DMZ Network",
+      "hybridCloud": "Hybrid Cloud"
+    },
+    "descriptions": {
+      "homeNetwork": "A connected home with wired and wireless devices.",
+      "smallOffice": "A compact office network with shared services and endpoints.",
+      "branchVpn": "A headquarters and branch connected through an encrypted VPN tunnel.",
+      "campus3Tier": "A campus hierarchy with core, distribution, and access layers.",
+      "dmzNetwork": "A perimeter layout with inside, DMZ, and outside security zones.",
+      "hybridCloud": "On-premises systems connected to cloud infrastructure."
+    }
+  },
+  "storage": {
+    "loadError": "Saved diagram data is invalid or unavailable. You can start with a blank canvas or a template.",
+    "saveError": "The diagram could not be saved in this browser. Check available local storage."
+  },
+  "export": {
+    "menu": "Export / Import",
+    "png": "Export PNG",
+    "pdf": "Export PDF",
+    "json": "Export JSON",
+    "importJson": "Import JSON",
+    "success": "Diagram exported successfully.",
+    "failed": "The diagram could not be exported."
+  },
+  "import": {
+    "confirmReplace": "Replace the current diagram with the imported file? This cannot be undone.",
+    "success": "Diagram imported successfully.",
+    "errors": {
+      "readError": "The selected file could not be read.",
+      "invalidJson": "The selected file is not valid JSON.",
+      "unsupportedVersion": "This JSON diagram version is not supported.",
+      "invalidStructure": "The JSON file does not contain a valid diagram."
+    }
+  },
+  "nodes": {
+    "sidebarTitle": "Node library",
+    "searchLabel": "Search nodes",
+    "searchPlaceholder": "Search by name, category, or type…",
+    "dragHint": "Drag a node onto the canvas to add it.",
+    "noResults": "No nodes match your search.",
+    "categories": {
+      "network": "Network",
+      "serverStorage": "Server & Storage",
+      "endpoints": "Endpoints",
+      "wanCloud": "WAN & Cloud",
+      "other": "Other / Misc"
+    },
+    "types": {
+      "router": "Router",
+      "switchL2": "Switch L2",
+      "switchL3": "Switch L3",
+      "firewall": "Firewall",
+      "loadBalancer": "Load Balancer",
+      "accessPoint": "Access Point",
+      "wirelessController": "Wireless Controller",
+      "modem": "Modem",
+      "vpnGateway": "VPN Gateway",
+      "server": "Server",
+      "virtualMachine": "VM",
+      "database": "Database",
+      "nasStorage": "NAS / Storage",
+      "domainController": "Domain Controller",
+      "pc": "PC",
+      "laptop": "Laptop",
+      "mobile": "Mobile",
+      "printer": "Printer",
+      "ipPhone": "IP Phone",
+      "ipCamera": "IP Camera",
+      "iotDevice": "IoT Device",
+      "cloud": "Cloud",
+      "internetGateway": "Internet Gateway",
+      "isp": "ISP",
+      "genericDevice": "Generic Device"
+    }
+  },
+  "landing": {
+    "eyebrow": "Network design, made simple",
+    "title": "Design your network topology.",
+    "description": "Plan, arrange, and share a clear view of your network — right in your browser.",
+    "cta": "Open the editor",
+    "previewLabel": "Topology preview",
+    "previewRouter": "Core router",
+    "previewHome": "Home network",
+    "previewOffice": "Office",
+    "previewInternet": "Internet",
+    "featuresEyebrow": "Made for network builders",
+    "featuresTitle": "Everything you need to map it out",
+    "featuresDescription": "A focused workspace for shaping network diagrams, from a quick home setup to a multi-site design.",
+    "features": {
+      "design": {
+        "title": "Drag-and-drop design",
+        "description": "Arrange network devices and connect your topology visually in a client-side workspace."
+      },
+      "languages": {
+        "title": "Bilingual by design",
+        "description": "Switch between Persian and English, with right-to-left and left-to-right layouts."
+      },
+      "themes": {
+        "title": "Light and dark themes",
+        "description": "Choose a comfortable theme for your workspace, day or night."
+      },
+      "autosave": {
+        "title": "Local auto-save",
+        "description": "Keep your work saved in this browser using localStorage."
+      },
+      "export": {
+        "title": "Export your diagrams",
+        "description": "Save a topology as a crisp PNG image or a PDF document."
+      },
+      "formats": {
+        "title": "JSON import and export",
+        "description": "Export a JSON copy of your topology or import it again when you need it."
+      }
+    },
+    "templatesEyebrow": "Start with a pattern",
+    "templatesTitle": "Templates for common networks",
+    "templatesDescription": "Pick a familiar starting point and make it your own. Template previews will appear here.",
+    "templatePreviewPlaceholder": "Preview image coming soon",
+    "templatePreviewBadge": "Preview",
+    "expandPreview": "Expand {title} preview",
+    "closePreview": "Close preview",
+    "templates": {
+      "home": {
+        "title": "Home Network",
+        "description": "A simple starting point for the devices and services in a home.",
+        "imageAlt": "Home network topology with an internet gateway, router, wireless access point, and connected devices."
+      },
+      "smallOffice": {
+        "title": "Small Office",
+        "description": "A compact layout for a small team, shared services, and internet access.",
+        "imageAlt": "Small office network topology with an edge firewall, access switch, server, wireless access point, and workstations."
+      },
+      "branchVpn": {
+        "title": "Branch Office VPN",
+        "description": "A branch network connected securely to a central office.",
+        "imageAlt": "Branch office VPN topology connecting headquarters and branch firewalls, switches, and workstations."
+      },
+      "campus": {
+        "title": "Campus 3-Tier",
+        "description": "A hierarchical campus layout with core, distribution, and access layers.",
+        "imageAlt": "Three-tier campus network topology showing core, distribution, and access switches with connected workstations."
+      },
+      "dmz": {
+        "title": "DMZ Network",
+        "description": "A perimeter layout separating public-facing services from an internal network.",
+        "imageAlt": "DMZ network topology separating internet, outside, firewall, internal network, and public-facing servers."
+      },
+      "hybridCloud": {
+        "title": "Hybrid Cloud",
+        "description": "An overview connecting on-premises infrastructure with cloud services.",
+        "imageAlt": "Hybrid cloud topology connecting on-premises router, firewall, server, and virtual machine to a public cloud."
+      }
+    }
+  },
+  "privacy": {
+    "eyebrow": "Your privacy",
+    "title": "Privacy",
+    "intro": "obk Topology is designed to keep your network diagrams under your control. Your diagrams stay in your browser on your device.",
+    "sections": {
+      "storage": {
+        "title": "Stored in your browser",
+        "body": "Your diagrams are saved locally in this browser's localStorage. They are not uploaded or synchronized to a remote account. Clearing this browser's site data will remove locally saved diagrams."
+      },
+      "servers": {
+        "title": "No server transmission",
+        "body": "Diagram data is not sent to or exported to any server. The app does not use a server to store, process, or share your topology."
+      },
+      "tracking": {
+        "title": "No tracking cookies",
+        "body": "obk Topology does not use tracking cookies. Your diagram stays on your device, in the browser where you created it."
+      }
+    },
+    "questions": "Questions? Email:"
+  },
+  "contact": {
+    "eyebrow": "Get in touch",
+    "title": "Contact",
+    "description": "Choose the channel that works best for you. This project has no contact form or backend inbox.",
+    "openLink": "Visit profile",
+    "copyEmail": "Copy email",
+    "copySuccess": "Email copied to clipboard.",
+    "copyError": "Couldn't copy automatically. Please select and copy the email address.",
+    "cards": {
+      "gmail": {
+        "title": "Email",
+        "description": "Send an email directly."
+      },
+      "github": {
+        "title": "GitHub",
+        "description": "Explore projects and code."
+      },
+      "linkedin": {
+        "title": "LinkedIn",
+        "description": "Connect professionally."
+      },
+      "website": {
+        "title": "Personal website",
+        "description": "Visit obk Works online."
+      },
+      "telegram": {
+        "title": "Telegram",
+        "description": "Reach out on Telegram."
+      }
+    }
+  },
+  "pages": {
+    "landingTitle": "obk Topology",
+    "landingDescription": "Network topology workspace",
+    "editorTitle": "Editor",
+    "editorPlaceholder": "The topology editor will be added in a later step.",
+    "privacyTitle": "Privacy",
+    "privacyPlaceholder": "Privacy information will be added here.",
+    "contactTitle": "Contact",
+    "contactPlaceholder": "Contact information will be added here."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "description": "The page you are looking for does not exist or has moved.",
+    "backHome": "Back to home"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "nodes": [
+    { "id": "dmz-internet", "type": "networkNode", "position": { "x": 0, "y": 200 }, "data": { "type": "internet-gateway", "label": "Internet", "description": "Public internet uplink to the perimeter", "status": "Up" } },
+    { "id": "dmz-outside", "type": "networkNode", "position": { "x": 240, "y": 200 }, "data": { "type": "cloud", "label": "Outside-Zone", "description": "Untrusted network segment outside the firewall", "status": "Up" } },
+    { "id": "dmz-fw1", "type": "networkNode", "position": { "x": 480, "y": 200 }, "data": { "type": "firewall", "label": "Edge-FW1", "ipAddress": "172.16.0.1", "description": "Segregates Inside, DMZ, and Outside zones", "status": "Up" } },
+    { "id": "dmz-inside-sw1", "type": "networkNode", "position": { "x": 720, "y": 0 }, "data": { "type": "switch-l2", "label": "Inside-SW1", "ipAddress": "172.16.10.2", "description": "Internal switch for trusted zone clients", "status": "Up" } },
+    { "id": "dmz-inside-pc1", "type": "networkNode", "position": { "x": 960, "y": 0 }, "data": { "type": "pc", "label": "Inside-PC1", "ipAddress": "172.16.10.101", "description": "Administrative workstation in the inside zone", "status": "Up" } },
+    { "id": "dmz-inside-dc1", "type": "networkNode", "position": { "x": 960, "y": 160 }, "data": { "type": "domain-controller", "label": "Inside-DC1", "ipAddress": "172.16.10.10", "description": "Trusted-domain identity and DNS service", "status": "Up" } },
+    { "id": "dmz-lb1", "type": "networkNode", "position": { "x": 720, "y": 400 }, "data": { "type": "load-balancer", "label": "DMZ-LB1", "ipAddress": "172.16.20.10", "description": "Distributes public requests across DMZ servers", "status": "Degraded" } },
+    { "id": "dmz-server1", "type": "networkNode", "position": { "x": 960, "y": 400 }, "data": { "type": "server", "label": "DMZ-SRV1", "ipAddress": "172.16.20.20", "description": "Public web application server in the DMZ", "status": "Up" } }
+  ],
+  "edges": [
+    { "id": "dmz-edge-1", "source": "dmz-internet", "target": "dmz-outside", "type": "networkEdge", "data": { "edgeType": "serial-wan", "bandwidthLabel": "1Gbps", "animation": false } },
+    { "id": "dmz-edge-2", "source": "dmz-outside", "target": "dmz-fw1", "type": "networkEdge", "data": { "edgeType": "ethernet", "bandwidthLabel": "1Gbps", "animation": false } },
+    { "id": "dmz-edge-3", "source": "dmz-fw1", "target": "dmz-inside-sw1", "type": "networkEdge", "data": { "edgeType": "trunk", "bandwidthLabel": "1Gbps", "animation": false } },
+    { "id": "dmz-edge-4", "source": "dmz-inside-sw1", "target": "dmz-inside-pc1", "type": "networkEdge", "data": { "edgeType": "ethernet", "bandwidthLabel": "1Gbps", "animation": false } },
+    { "id": "dmz-edge-5", "source": "dmz-inside-sw1", "target": "dmz-inside-dc1", "type": "networkEdge", "data": { "edgeType": "ethernet", "bandwidthLabel": "1Gbps", "animation": false } },
+    { "id": "dmz-edge-6", "source": "dmz-fw1", "target": "dmz-lb1", "type": "networkEdge", "data": { "edgeType": "ethernet", "bandwidthLabel": "1Gbps", "animation": false } },
+    { "id": "dmz-edge-7", "source": "dmz-lb1", "target": "dmz-server1", "type": "networkEdge", "data": { "edgeType": "ethernet", "bandwidthLabel": "1Gbps", "animation": false } }
+  ]
+}

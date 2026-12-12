@@ -1,0 +1,43 @@
+# OBK Topology
+
+> OBK Topology is a bilingual, browser-based network topology designer in the obkworks.tr ecosystem.
+
+## Product
+
+- Live app: https://topology.obkworks.tr/
+- Main ecosystem and portfolio: https://obkworks.tr/
+- Languages: Persian (fa, right-to-left) and English (en, left-to-right), using the same routes.
+
+## Features
+
+- Drag-and-drop canvas for creating and arranging network diagrams.
+- 25 node types across 5 categories.
+- 8 edge/connection types.
+- Manual node status tracking.
+- 6 ready-made network templates.
+- Diagram persistence in the browser's localStorage.
+- PNG and PDF export, plus JSON import and export.
+- Responsive layouts, light and dark themes, undo/redo, and keyboard shortcuts.
+
+## Routes
+
+- https://topology.obkworks.tr/ — Landing page and template previews.
+- https://topology.obkworks.tr/editor — Network topology editor.
+- https://topology.obkworks.tr/contact — Contact page.
+- https://topology.obkworks.tr/privacy — Privacy policy.
+
+## Public Resources
+
+- Logo: https://topology.obkworks.tr/obk-logo.png
+- Open Graph image: https://topology.obkworks.tr/og-image.png
+- Sitemap: https://topology.obkworks.tr/sitemap.xml
+- Robots policy: https://topology.obkworks.tr/robots.txt
+
+## Contact
+
+- Author: Omid Bolandy
+- Email: omidbolandy@gmail.com
+- GitHub: https://github.com/omidbolandy
+- Project repository: https://github.com/omidbolandy/network-topology-obkworks
+- LinkedIn: https://www.linkedin.com/in/omid-bolandy
+- Telegram bot: https://t.me/obkWorksBot

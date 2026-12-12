@@ -1,0 +1,17 @@
+{
+  "nodes": [
+    { "id": "hq-fw1", "type": "networkNode", "position": { "x": 240, "y": 160 }, "data": { "type": "firewall", "label": "HQ-FW1", "ipAddress": "10.10.0.1", "description": "Headquarters security gateway and VPN endpoint", "status": "Up" } },
+    { "id": "hq-sw1", "type": "networkNode", "position": { "x": 0, "y": 40 }, "data": { "type": "switch-l2", "label": "HQ-SW1", "ipAddress": "10.10.0.2", "description": "LAN switch for the headquarters office", "status": "Up" } },
+    { "id": "hq-pc1", "type": "networkNode", "position": { "x": 0, "y": 280 }, "data": { "type": "pc", "label": "HQ-PC1", "ipAddress": "10.10.0.101", "description": "Headquarters staff workstation", "status": "Up" } },
+    { "id": "branch-fw1", "type": "networkNode", "position": { "x": 800, "y": 160 }, "data": { "type": "firewall", "label": "BR-FW1", "ipAddress": "10.20.0.1", "description": "Branch VPN gateway to headquarters", "status": "Degraded" } },
+    { "id": "branch-sw1", "type": "networkNode", "position": { "x": 1040, "y": 40 }, "data": { "type": "switch-l2", "label": "BR-SW1", "ipAddress": "10.20.0.2", "description": "LAN switch for the branch office", "status": "Up" } },
+    { "id": "branch-pc1", "type": "networkNode", "position": { "x": 1040, "y": 280 }, "data": { "type": "pc", "label": "BR-PC1", "ipAddress": "10.20.0.101", "description": "Branch office staff workstation", "status": "Up" } }
+  ],
+  "edges": [
+    { "id": "branch-edge-1", "source": "hq-fw1", "target": "hq-sw1", "type": "networkEdge", "data": { "edgeType": "ethernet", "bandwidthLabel": "1Gbps", "animation": false } },
+    { "id": "branch-edge-2", "source": "hq-sw1", "target": "hq-pc1", "type": "networkEdge", "data": { "edgeType": "ethernet", "bandwidthLabel": "1Gbps", "animation": false } },
+    { "id": "branch-edge-3", "source": "branch-fw1", "target": "branch-sw1", "type": "networkEdge", "data": { "edgeType": "ethernet", "bandwidthLabel": "1Gbps", "animation": false } },
+    { "id": "branch-edge-4", "source": "branch-sw1", "target": "branch-pc1", "type": "networkEdge", "data": { "edgeType": "ethernet", "bandwidthLabel": "1Gbps", "animation": false } },
+    { "id": "branch-edge-5", "source": "hq-fw1", "target": "branch-fw1", "type": "networkEdge", "data": { "edgeType": "vpn-tunnel", "bandwidthLabel": "IPsec VPN", "animation": false } }
+  ]
+}

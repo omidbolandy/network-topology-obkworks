@@ -1,0 +1,15 @@
+{
+  "nodes": [
+    { "id": "hybrid-router1", "type": "networkNode", "position": { "x": 0, "y": 200 }, "data": { "type": "router", "label": "OnPrem-RTR1", "ipAddress": "10.30.0.1", "description": "On-premises WAN routing gateway", "status": "Up" } },
+    { "id": "hybrid-fw1", "type": "networkNode", "position": { "x": 240, "y": 200 }, "data": { "type": "firewall", "label": "OnPrem-FW1", "ipAddress": "10.30.0.2", "description": "Perimeter firewall for hybrid connectivity", "status": "Up" } },
+    { "id": "hybrid-server1", "type": "networkNode", "position": { "x": 520, "y": 80 }, "data": { "type": "server", "label": "OnPrem-SRV1", "ipAddress": "10.30.0.10", "description": "Physical server hosting local workloads", "status": "Up" } },
+    { "id": "hybrid-vm1", "type": "networkNode", "position": { "x": 520, "y": 320 }, "data": { "type": "virtual-machine", "label": "OnPrem-VM1", "ipAddress": "10.30.0.11", "description": "Virtual workload for the hybrid application", "status": "Degraded" } },
+    { "id": "hybrid-cloud", "type": "networkNode", "position": { "x": 800, "y": 200 }, "data": { "type": "cloud", "label": "Public-Cloud", "description": "Public cloud network reachable through the site VPN", "status": "Up" } }
+  ],
+  "edges": [
+    { "id": "hybrid-edge-1", "source": "hybrid-router1", "target": "hybrid-fw1", "type": "networkEdge", "data": { "edgeType": "ethernet", "bandwidthLabel": "1Gbps", "animation": false } },
+    { "id": "hybrid-edge-2", "source": "hybrid-fw1", "target": "hybrid-server1", "type": "networkEdge", "data": { "edgeType": "ethernet", "bandwidthLabel": "10Gbps", "animation": false } },
+    { "id": "hybrid-edge-3", "source": "hybrid-server1", "target": "hybrid-vm1", "type": "networkEdge", "data": { "edgeType": "ethernet", "bandwidthLabel": "10Gbps", "animation": false } },
+    { "id": "hybrid-edge-4", "source": "hybrid-fw1", "target": "hybrid-cloud", "type": "networkEdge", "data": { "edgeType": "vpn-tunnel", "bandwidthLabel": "1Gbps VPN", "animation": false } }
+  ]
+}
