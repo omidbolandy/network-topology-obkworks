@@ -1,5 +1,5 @@
 <script setup>
-import { onMounted, watch } from 'vue'
+import { nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute } from 'vue-router'
 import { useSettingsStore } from './stores/settingsStore.js'
@@ -8,27 +8,38 @@ import { Analytics } from '@vercel/analytics/vue'
 const settings = useSettingsStore()
 const { t } = useI18n()
 const route = useRoute()
+const scrollProgress = ref(0)
+const scrollCircumference = 2 * Math.PI * 20
+const scrollOffset = () => scrollCircumference * (1 - scrollProgress.value / 100)
+
+function updateScrollProgress() {
+  const documentElement = document.documentElement
+  const scrollableDistance = documentElement.scrollHeight - window.innerHeight
+  scrollProgress.value = scrollableDistance > 0
+    ? Math.min(100, Math.max(0, (window.scrollY / scrollableDistance) * 100))
+    : 0
+}
+
+function scrollToTop() {
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' })
+}
 
 const routeMetadata = {
   home: {
-    en: ['OBK Topology | Network Topology Designer', 'Design, arrange, and share network topology diagrams in your browser with OBK Topology.'],
-    fa: ['اوبی‌کی توپولوژی | طراحی توپولوژی شبکه', 'با اوبی‌کی توپولوژی، نمودارهای توپولوژی شبکه را در مرورگر طراحی، مرتب و به‌اشتراک بگذارید.'],
+    en: ['obk Topology | Network Topology Designer', 'Design, arrange, and share network topology diagrams in your browser with obk Topology.'],
   },
   editor: {
-    en: ['Network Topology Editor | OBK Topology', 'Create and edit network topology diagrams with a bilingual drag-and-drop canvas and ready-made templates.'],
-    fa: ['ویرایشگر توپولوژی شبکه | اوبی‌کی توپولوژی', 'با بوم دو‌زبانه و الگوهای آماده، نمودارهای توپولوژی شبکه را بسازید و ویرایش کنید.'],
+    en: ['Network Topology Editor | obk Topology', 'Create and edit network topology diagrams with a bilingual drag-and-drop canvas and ready-made templates.'],
   },
   contact: {
-    en: ['Contact | OBK Topology', 'Contact the creator of OBK Topology for questions, feedback, or support.'],
-    fa: ['تماس با ما | اوبی‌کی توپولوژی', 'برای پرسش، بازخورد یا پشتیبانی با سازندهٔ اوبی‌کی توپولوژی در ارتباط باشید.'],
+    en: ['Contact | obk Topology', 'Contact the creator of obk Topology for questions, feedback, or support.'],
   },
   privacy: {
-    en: ['Privacy Policy | OBK Topology', 'Read the OBK Topology privacy policy and learn how this browser-based app handles your data.'],
-    fa: ['حریم خصوصی | اوبی‌کی توپولوژی', 'سیاست حریم خصوصی اوبی‌کی توپولوژی و نحوهٔ مدیریت داده‌ها در این برنامهٔ مرورگرمحور را بخوانید.'],
+    en: ['Privacy Policy | obk Topology', 'Read the obk Topology privacy policy and learn how this browser-based app handles your data.'],
   },
   'not-found': {
-    en: ['Page Not Found | OBK Topology', 'The requested page could not be found on OBK Topology.'],
-    fa: ['صفحه پیدا نشد | اوبی‌کی توپولوژی', 'صفحهٔ درخواستی در اوبی‌کی توپولوژی پیدا نشد.'],
+    en: ['Page Not Found | obk Topology', 'The requested page could not be found on obk Topology.'],
   },
 }
 
@@ -66,8 +77,24 @@ watch(
   { immediate: true },
 )
 
+watch(
+  () => route.fullPath,
+  async () => {
+    await nextTick()
+    updateScrollProgress()
+  },
+)
+
 onMounted(() => {
   settings.applyPreferences()
+  updateScrollProgress()
+  window.addEventListener('scroll', updateScrollProgress, { passive: true })
+  window.addEventListener('resize', updateScrollProgress, { passive: true })
+})
+
+onUnmounted(() => {
+  window.removeEventListener('scroll', updateScrollProgress)
+  window.removeEventListener('resize', updateScrollProgress)
 })
 </script>
 
@@ -122,5 +149,30 @@ onMounted(() => {
     <main class="flex flex-1 flex-col">
       <RouterView />
     </main>
+    <button
+      v-if="route.path !== '/editor' && scrollProgress > 0"
+      class="fixed bottom-6 end-6 z-40 grid size-14 place-items-center rounded-full bg-slate-900 text-sky-400 shadow-lg shadow-slate-950/25 transition hover:-translate-y-0.5 hover:text-sky-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 focus-visible:ring-offset-2 dark:bg-slate-800 dark:shadow-black/40 dark:focus-visible:ring-offset-slate-950"
+      type="button"
+      :aria-label="t('scroll.backToTop')"
+      :title="t('scroll.backToTop')"
+      @click="scrollToTop"
+    >
+      <svg aria-hidden="true" class="absolute inset-0 size-full -rotate-90" fill="none" viewBox="0 0 48 48">
+        <circle cx="24" cy="24" r="20" class="stroke-slate-500/60 dark:stroke-slate-500/70" stroke-width="2" />
+        <circle
+          cx="24"
+          cy="24"
+          r="20"
+          class="stroke-sky-400 transition-[stroke-dashoffset] duration-150"
+          stroke-linecap="round"
+          stroke-width="2.5"
+          :stroke-dasharray="scrollCircumference"
+          :stroke-dashoffset="scrollOffset()"
+        />
+      </svg>
+      <svg aria-hidden="true" class="size-5" fill="none" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="m6 14 6-6 6 6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" />
+      </svg>
+    </button>
   </div>
 </template>

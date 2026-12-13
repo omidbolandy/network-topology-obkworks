@@ -29,12 +29,14 @@ function chooseTemplate(id) {
       type="button"
       @click="chooseTemplate(template.id)"
     >
-      <span class="mb-3 grid aspect-[16/7] place-items-center overflow-hidden rounded-lg border border-dashed border-slate-300 bg-slate-50 text-slate-400 transition group-hover:border-blue-300 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-500">
-        <svg aria-hidden="true" class="size-8" fill="none" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-          <rect x="3" y="4" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.5" />
-          <rect x="15" y="14" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.5" />
-          <path d="M9 7h3a3 3 0 0 1 3 3v4" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" />
-        </svg>
+      <span class="mb-3 block aspect-[16/7] overflow-hidden rounded-lg border border-slate-200 bg-slate-50 transition group-hover:border-blue-300 dark:border-slate-700 dark:bg-slate-950">
+        <img
+          class="size-full object-cover"
+          :src="template.image"
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
       </span>
       <span class="block font-semibold text-slate-900 dark:text-slate-100">{{ t(template.nameKey) }}</span>
       <span class="mt-1 block text-sm leading-5 text-slate-600 dark:text-slate-400">{{ t(template.descriptionKey) }}</span>
@@ -71,6 +73,13 @@ function chooseTemplate(id) {
             role="menuitem"
             @click="chooseTemplate(template.id)"
           >
+            <img
+              class="mb-2 aspect-[16/7] w-full rounded-md object-cover"
+              :src="template.image"
+              alt=""
+              loading="lazy"
+              decoding="async"
+            />
             <span class="block break-words text-sm font-semibold text-slate-900 dark:text-white">{{ t(template.nameKey) }}</span>
             <span class="mt-1 block break-words text-xs leading-5 text-slate-600 dark:text-slate-400">{{ t(template.descriptionKey) }}</span>
           </button>

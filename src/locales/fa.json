@@ -21,7 +21,14 @@
     "footer": "ناوبری پابرگ"
   },
   "footer": {
-    "poweredBy": "با قدرت Vue Flow"
+    "socialLinks": "راه‌های ارتباطی",
+    "email": "ایمیل امید بولندی",
+    "telegram": "ربات تلگرام",
+    "linkedin": "صفحهٔ لینکدین",
+    "github": "صفحهٔ گیت‌هاب",
+    "copyrightPrefix": ".obk {'|'} topology {year} ©",
+    "copyrightNotice": " تمامی حقوق محفوظ است.",
+    "builtBy": "ساخته‌شده توسط"
   },
   "editor": {
     "title": "ویرایشگر توپولوژی",
@@ -39,6 +46,9 @@
     "openNodes": "باز کردن فهرست گره‌ها",
     "openProperties": "باز کردن ویژگی‌ها",
     "tapToAddHint": "برای قرار دادن گره در مرکز بوم، روی آن بزنید"
+  },
+  "scroll": {
+    "backToTop": "بازگشت به بالای صفحه"
   },
   "connections": {
     "selfLoop": "یک دستگاه را نمی‌توان به خودش وصل کرد.",

@@ -21,7 +21,14 @@
     "footer": "Footer navigation"
   },
   "footer": {
-    "poweredBy": "Powered by Vue Flow"
+    "socialLinks": "Social links",
+    "email": "Email Omid Bolandy",
+    "telegram": "Telegram bot",
+    "linkedin": "LinkedIn profile",
+    "github": "GitHub profile",
+    "copyrightPrefix": "© {year} obk {'|'}",
+    "copyrightNotice": "Topology. All rights reserved.",
+    "builtBy": "Built by"
   },
   "editor": {
     "title": "Topology editor",
@@ -39,6 +46,9 @@
     "openNodes": "Open node palette",
     "openProperties": "Open properties",
     "tapToAddHint": "Tap a node to place it in the center of the canvas"
+  },
+  "scroll": {
+    "backToTop": "Back to top"
   },
   "connections": {
     "selfLoop": "A device cannot be connected to itself.",

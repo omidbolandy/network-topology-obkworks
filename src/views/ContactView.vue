@@ -3,7 +3,7 @@ import { onUnmounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import AppFooter from '../components/ui/AppFooter.vue'
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const email = 'omidbolandy@gmail.com'
 const copyStatus = ref('idle')
 let copyTimer
@@ -51,7 +51,7 @@ onUnmounted(() => clearTimeout(copyTimer))
         <article
           v-for="contact in contacts"
           :key="contact.key"
-          class="group rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition duration-200 hover:-translate-y-1 hover:border-sky-300 hover:shadow-xl hover:shadow-slate-900/10 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-sky-800 dark:hover:shadow-black/20"
+          class="group rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-sm transition duration-200 hover:-translate-y-1 hover:border-sky-300 hover:shadow-xl hover:shadow-slate-900/10 sm:text-start dark:border-slate-800 dark:bg-slate-900 dark:hover:border-sky-800 dark:hover:shadow-black/20"
         >
           <a
             class="block rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
@@ -59,7 +59,7 @@ onUnmounted(() => clearTimeout(copyTimer))
             :target="contact.external ? '_blank' : undefined"
             :rel="contact.external ? 'noopener noreferrer' : undefined"
           >
-            <span class="grid size-12 place-items-center rounded-xl bg-slate-100 text-slate-700 transition group-hover:bg-sky-50 group-hover:text-sky-700 dark:bg-slate-800 dark:text-slate-200 dark:group-hover:bg-sky-950 dark:group-hover:text-sky-300">
+            <span class="mx-auto grid size-12 place-items-center rounded-xl bg-slate-100 text-slate-700 transition group-hover:bg-sky-50 group-hover:text-sky-700 sm:mx-0 dark:bg-slate-800 dark:text-slate-200 dark:group-hover:bg-sky-950 dark:group-hover:text-sky-300">
               <svg aria-hidden="true" class="size-6" fill="none" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                 <template v-if="contact.icon === 'gmail'">
                   <path d="M3.5 6.5 12 13l8.5-6.5M5 5h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" />
@@ -85,9 +85,9 @@ onUnmounted(() => clearTimeout(copyTimer))
             <p class="mt-2 min-h-12 break-all text-sm leading-6 text-slate-600 dark:text-slate-400">
               {{ contact.value || t(`contact.cards.${contact.key}.description`) }}
             </p>
-            <span v-if="contact.external" class="mt-4 inline-flex items-center gap-1 text-sm font-medium text-sky-700 dark:text-sky-400">
+            <span v-if="contact.external" class="mt-4 inline-flex items-center justify-center gap-1 text-sm font-medium text-sky-700 sm:justify-start dark:text-sky-400">
               {{ t('contact.openLink') }}
-              <svg aria-hidden="true" class="size-4 rtl:rotate-180" fill="none" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <svg aria-hidden="true" class="size-4" :class="{ '-scale-x-100': locale === 'fa' }" fill="none" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                 <path d="M7 17 17 7M7 7h10v10" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" />
               </svg>
             </span>
