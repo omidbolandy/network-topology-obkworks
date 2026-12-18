@@ -1,6 +1,7 @@
 <script setup>
 import { nextTick, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { RouterLink } from 'vue-router'
 import AppFooter from '../components/ui/AppFooter.vue'
 
 const { t } = useI18n()
@@ -169,6 +170,15 @@ const templates = [
             <div class="p-4">
               <h3 class="font-semibold">{{ t(`landing.templates.${template.titleKey}.title`) }}</h3>
               <p class="mt-1 line-clamp-2 text-sm leading-6 text-slate-600 dark:text-slate-400">{{ t(`landing.templates.${template.titleKey}.description`) }}</p>
+              <RouterLink
+                class="mx-auto mt-4 flex min-h-10 w-fit items-center justify-center gap-2 rounded-xl bg-sky-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-sky-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2 sm:mx-0 dark:bg-sky-500 dark:hover:bg-sky-400 dark:focus-visible:ring-offset-slate-900"
+                :to="{ name: 'editor', query: { template: template.id } }"
+              >
+                {{ t('landing.useTemplate') }}
+                <svg aria-hidden="true" class="size-4 rtl:rotate-180" fill="none" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" />
+                </svg>
+              </RouterLink>
             </div>
           </article>
         </div>

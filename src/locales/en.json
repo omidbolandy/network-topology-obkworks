@@ -275,6 +275,7 @@
     "templatesEyebrow": "Start with a pattern",
     "templatesTitle": "Templates for common networks",
     "templatesDescription": "Pick a familiar starting point and make it your own. Template previews will appear here.",
+    "useTemplate": "Use this template",
     "templatePreviewPlaceholder": "Preview image coming soon",
     "templatePreviewBadge": "Preview",
     "expandPreview": "Expand {title} preview",

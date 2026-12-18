@@ -1,6 +1,7 @@
 <script setup>
 import { computed, nextTick, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
+import { useRoute } from 'vue-router'
 import { storeToRefs } from 'pinia'
 import NetworkCanvas from '../components/canvas/NetworkCanvas.vue'
 import NodeSidebar from '../components/panels/NodeSidebar.vue'
@@ -22,6 +23,7 @@ import { useSettingsStore } from '../stores/settingsStore.js'
 import { useBreakpoint } from '../composables/useBreakpoint.js'
 
 const { t } = useI18n()
+const route = useRoute()
 const diagramStore = useDiagramStore()
 const settings = useSettingsStore()
 const { hasSavedDiagram, hasDiagramContent, isInitialized, storageLoadError, storageSaveError } = storeToRefs(diagramStore)
@@ -91,6 +93,16 @@ function loadTemplate(id) {
   history.clearHistory()
   clearSelection()
 }
+
+watch(
+  () => route.query.template,
+  (id) => {
+    if (typeof id === 'string' && DIAGRAM_TEMPLATE_MAP[id]) {
+      loadTemplate(id)
+    }
+  },
+  { immediate: true },
+)
 
 function chooseToolbarTemplate(id) {
   if (diagramStore.hasDiagramContent && !window.confirm(t('templates.confirmOverwrite'))) {

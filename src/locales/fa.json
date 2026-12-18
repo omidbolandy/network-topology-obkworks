@@ -22,7 +22,7 @@
   },
   "footer": {
     "socialLinks": "راه‌های ارتباطی",
-    "email": "ایمیل امید بولندی",
+    "email": "ایمیل امید بلندی",
     "telegram": "ربات تلگرام",
     "linkedin": "صفحهٔ لینکدین",
     "github": "صفحهٔ گیت‌هاب",
@@ -275,6 +275,7 @@
     "templatesEyebrow": "با یک الگو شروع کنید",
     "templatesTitle": "الگوهایی برای شبکه‌های رایج",
     "templatesDescription": "یک نقطهٔ شروع آشنا انتخاب کنید و آن را مطابق نیازتان تغییر دهید. پیش‌نمایش الگوها در اینجا قرار می‌گیرد.",
+    "useTemplate": "استفاده از این الگو",
     "templatePreviewPlaceholder": "تصویر پیش‌نمایش به‌زودی",
     "templatePreviewBadge": "پیش‌نمایش",
     "expandPreview": "بزرگ‌نمایی پیش‌نمایش {title}",
